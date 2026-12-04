@@ -35,6 +35,9 @@ jest.mock('lucide-react-native', () => {
     Power: Icon,
     Trash2: Icon,
     ArrowLeft: Icon,
+    Image: Icon,
+    ImageIcon: Icon,
+    Award: Icon,
   };
 });
 

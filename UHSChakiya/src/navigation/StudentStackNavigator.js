@@ -6,11 +6,16 @@ import AddStudentScreen from '../screens/AddStudentScreen';
 import EditStudentScreen from '../screens/EditStudentScreen';
 import StudentDetailScreen from '../screens/StudentDetailScreen';
 import StudentDashboard from '../screens/StudentDashboard';
+import RequireAuth from '../components/RequireAuth';
 
 const Stack = createNativeStackNavigator();
 
 export default function StudentStackNavigator() {
   return (
+    <RequireAuth
+      allowedRoles={['ROLE_ADMIN', 'ROLE_TEACHER']}
+      title="Student Management"
+    >
     <Stack.Navigator
       initialRouteName="StudentDashboardScreen"
       screenOptions={{
@@ -46,5 +51,6 @@ export default function StudentStackNavigator() {
         options={{ title: 'Student Details' }}
       />
     </Stack.Navigator>
+    </RequireAuth>
   );
 }

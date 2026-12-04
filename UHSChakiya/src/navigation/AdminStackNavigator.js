@@ -6,6 +6,11 @@ import { AuthContext } from '../auth/AuthContext';
 import SubHeader from '../components/SubHeader';
 import AdminDashboard from '../screens/AdminDashboard';
 import ManageClassesScreen from '../screens/ManageClassesScreen';
+import AdminGalleryScreen from '../screens/AdminGalleryScreen';
+import ManageSubjectsScreen from '../screens/ManageSubjectsScreen';
+import AdminExamListScreen from '../screens/AdminExamListScreen';
+import AdminExamDetailScreen from '../screens/AdminExamDetailScreen';
+import ClassResultsScreen from '../screens/ClassResultsScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -50,6 +55,31 @@ export default function AdminStackNavigator() {
         name="ManageClasses"
         component={ManageClassesScreen}
         options={{ title: 'Manage Academic Classes' }}
+      />
+      <Stack.Screen
+        name="AdminGallery"
+        component={AdminGalleryScreen}
+        options={{ title: 'Gallery & Banners' }}
+      />
+      <Stack.Screen
+        name="ManageSubjects"
+        component={ManageSubjectsScreen}
+        options={{ title: 'Master Subjects' }}
+      />
+      <Stack.Screen
+        name="AdminExams"
+        component={AdminExamListScreen}
+        options={{ title: 'Exam Management' }}
+      />
+      <Stack.Screen
+        name="AdminExamDetail"
+        component={AdminExamDetailScreen}
+        options={{ title: 'Exam Setup' }}
+      />
+      <Stack.Screen
+        name="ClassResults"
+        component={ClassResultsScreen}
+        options={{ title: 'Class Results' }}
       />
     </Stack.Navigator>
   );

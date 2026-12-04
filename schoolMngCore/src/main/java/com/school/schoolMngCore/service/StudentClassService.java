@@ -6,12 +6,15 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface StudentClassService {
 
     StudentClassRespDto assignStudentToClass(Long schoolId, StudentClassReqDto dto);
 
     StudentClassRespDto getCurrentEnrollment(Long studentId);
+
+    Optional<StudentClassRespDto> findCurrentEnrollment(Long studentId);
 
     List<StudentClassRespDto> getActiveStudentsByClass(Long classId);
 

@@ -8,6 +8,8 @@ import AcademicReportStackNavigator from './AcademicReportStackNavigator';
 import AttendanceStackNavigator from './AttendanceStackNavigator';
 import AdminStackNavigator from './AdminStackNavigator';
 import FacultyScreen from '../screens/FacultyScreen';
+import GalleryScreen from '../screens/GalleryScreen';
+import ResultsPortalScreen from '../screens/ResultsPortalScreen';
 import UserProfile from '../screens/UserProfile';
 
 const Stack = createNativeStackNavigator();
@@ -89,6 +91,24 @@ export default function MainNavigator() {
       <Stack.Screen
         name="FACULTY"
         component={FacultyScreen}
+        options={{
+          animationEnabled: true,
+        }}
+      />
+
+      {/* Public School Gallery */}
+      <Stack.Screen
+        name="GALLERY"
+        component={GalleryScreen}
+        options={{
+          animationEnabled: true,
+        }}
+      />
+
+      {/* Public Results Portal */}
+      <Stack.Screen
+        name="RESULTS_PORTAL"
+        component={ResultsPortalScreen}
         options={{
           animationEnabled: true,
         }}

@@ -62,6 +62,23 @@ const HomeStyles = StyleSheet.create({
   fName: { color: 'white', fontSize: 13, fontWeight: 'bold' },
   fRole: { color: '#ddd', fontSize: 11 },
   contentArea: { flex: 1 },
+  resultsPortalBanner: {
+    marginHorizontal: 12,
+    marginBottom: 8,
+    backgroundColor: '#004a99',
+    borderRadius: 6,
+    padding: 14,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    elevation: 3,
+    borderLeftWidth: 4,
+    borderLeftColor: '#f38120',
+  },
+  resultsPortalLeft: { flexDirection: 'row', alignItems: 'center', flex: 1 },
+  resultsPortalTextWrap: { marginLeft: 12, flex: 1 },
+  resultsPortalTitle: { color: '#fff', fontSize: 15, fontWeight: 'bold' },
+  resultsPortalSub: { color: '#dbeafe', fontSize: 12, marginTop: 2 },
 });
 
 export default HomeStyles;

@@ -1,7 +1,6 @@
-import React, { useEffect, useRef, useContext } from 'react';
-import { AuthContext } from '../auth/AuthContext';
+import React, { useEffect, useRef } from 'react';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { navigate, goHome } from '../navigation/navigationService';
+import { navigate } from '../navigation/navigationService';
 
 import {
   StyleSheet,
@@ -13,9 +12,17 @@ import {
   ScrollView,
   Animated,
   Easing,
-  Alert
 } from 'react-native';
-import { X, Users, BookOpen, GraduationCap, LogOut, User, ShieldCheck } from 'lucide-react-native';
+import {
+  X,
+  Users,
+  BookOpen,
+  GraduationCap,
+  LogOut,
+  User,
+  ShieldCheck,
+  LogIn,
+} from 'lucide-react-native';
 
 const { width, height } = Dimensions.get('window');
 const MENU_WIDTH = width * 0.75;
@@ -24,7 +31,6 @@ const SideMenu = ({ isOpen, onClose, onLogout, userRole, userName }) => {
   const slideAnim = useRef(new Animated.Value(MENU_WIDTH)).current;
   const insets = useSafeAreaInsets();
   const backdropOpacity = useRef(new Animated.Value(0)).current;
-  const { logout } = useContext(AuthContext);
 
   useEffect(() => {
     if (isOpen) {
@@ -110,10 +116,9 @@ const SideMenu = ({ isOpen, onClose, onLogout, userRole, userName }) => {
         <ScrollView style={styles.menuList} bounces={false}>
           {userRole === 'GUEST' ? (
             <MenuLink
-              icon={<Users color="#004a99" size={22} />}
+              icon={<LogIn color="#004a99" size={22} />}
               label="Login"
               onPress={() => {
-                console.log('📌 Menu: Login clicked');
                 onClose();
                 navigate('LOGIN');
               }}

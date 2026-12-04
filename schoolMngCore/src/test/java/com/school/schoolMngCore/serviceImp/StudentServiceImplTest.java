@@ -135,7 +135,7 @@ class StudentServiceImplTest {
         when(studentRepository.findBySchoolSchoolIdAndActiveIsTrue(2L)).thenReturn(List.of(activeStudent));
         when(studentRepository.findBySchoolSchoolIdAndActive(2L, false)).thenReturn(List.of(archivedStudent));
         when(studentRepository.findBySchoolSchoolId(2L)).thenReturn(List.of(activeStudent, archivedStudent));
-        when(studentClassService.getCurrentEnrollment(any())).thenThrow(new ResourceNotFoundException("No enrollment"));
+        when(studentClassService.findCurrentEnrollment(any())).thenReturn(Optional.empty());
 
         List<StudentRespDto> activeList = studentService.getAllStudentsBySchool(2L, "ACTIVE");
         List<StudentRespDto> inactiveList = studentService.getAllStudentsBySchool(2L, "INACTIVE");
@@ -185,7 +185,7 @@ class StudentServiceImplTest {
 
         when(studentRepository.findById(55L)).thenReturn(Optional.of(student));
         when(studentRepository.save(any(Student.class))).thenAnswer(inv -> inv.getArgument(0));
-        when(studentClassService.getCurrentEnrollment(55L)).thenThrow(new ResourceNotFoundException("None"));
+        when(studentClassService.findCurrentEnrollment(55L)).thenReturn(Optional.empty());
 
         StudentRespDto restored = studentService.restoreStudent(2L, 55L);
 

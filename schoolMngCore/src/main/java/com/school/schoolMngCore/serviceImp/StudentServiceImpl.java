@@ -326,11 +326,7 @@ public class StudentServiceImpl implements StudentService {
         StudentClassRespDto classInfo = providedClassInfo;
 
         if (classInfo == null) {
-            try {
-                classInfo = studentClassService.getCurrentEnrollment(dto.getId());
-            } catch (ResourceNotFoundException e) {
-                classInfo = null;
-            }
+            classInfo = studentClassService.findCurrentEnrollment(dto.getId()).orElse(null);
         }
 
         if (classInfo != null) {

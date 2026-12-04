@@ -1,6 +1,6 @@
 import React, { useContext } from 'react';
 import { View, ScrollView } from 'react-native';
-import { BarChart3, Users, ClipboardList, BookOpen, TrendingUp, FileText, Award, Clock } from 'lucide-react-native';
+import { BarChart3, Users, ClipboardList, BookOpen, TrendingUp, FileText, Award, Clock, Edit3 } from 'lucide-react-native';
 import SubHeader from '../components/SubHeader';
 import ActionCard from '../components/ActionCard';
 import { AuthContext } from '../auth/AuthContext';
@@ -37,12 +37,20 @@ export default function AcademicReportDashboard({ navigation }) {
           onPress={() => navigation.navigate('ATTENDANCE_FROM_ACADEMIC')}
         />
 
+        {/* Marks Entry (Teacher & Admin) */}
+        <ActionCard
+          title="Upload Exam Marks"
+          icon={Edit3}
+          color="#0D9488"
+          onPress={() => navigation.navigate('TEACHER_MARKS_ENTRY')}
+        />
+
         {/* Student Performance */}
         <ActionCard 
           title="Student Performance" 
           icon={TrendingUp} 
           color="#F59E0B" // Amber
-          onPress={() => console.log('Student Performance')}
+          onPress={() => navigation.navigate('RESULTS_PORTAL')}
         />
 
         {/* Class Reports */}
@@ -50,7 +58,7 @@ export default function AcademicReportDashboard({ navigation }) {
           title="Class Reports" 
           icon={BarChart3} 
           color="#8B5CF6" // Violet
-          onPress={() => console.log('Class Reports')}
+          onPress={() => navigation.navigate('CLASS_RESULTS')}
         />
 
         {/* Grade Analysis */}
@@ -58,7 +66,7 @@ export default function AcademicReportDashboard({ navigation }) {
           title="Grade Analysis" 
           icon={Award} 
           color="#EC4899" // Pink
-          onPress={() => console.log('Grade Analysis')}
+          onPress={() => navigation.navigate('CLASS_RESULTS')}
         />
 
         {/* Academic Calendar */}
@@ -66,7 +74,7 @@ export default function AcademicReportDashboard({ navigation }) {
           title="Academic Calendar" 
           icon={Clock} 
           color="#06B6D4" // Cyan
-          onPress={() => console.log('Academic Calendar')}
+          onPress={() => navigation.navigate('EXAM_SCHEDULE')}
         />
 
         {/* Exam Schedule */}
@@ -74,7 +82,7 @@ export default function AcademicReportDashboard({ navigation }) {
           title="Exam Schedule" 
           icon={BookOpen} 
           color="#F97316" // Orange
-          onPress={() => console.log('Exam Schedule')}
+          onPress={() => navigation.navigate('EXAM_SCHEDULE')}
         />
 
         {/* Student List */}

@@ -64,29 +64,24 @@ const openImagePicker = async (useCamera, onSuccess) => {
 
 
 
-const pickImage = async (useCamera = false) => {
+const pickImage = async (useCamera = false, pickerConfig = {}) => {
     try {
+        const config = {
+            width: 800,
+            height: 800,
+            cropping: true,
+            compressImageQuality: 1,
+            cropperCircleOverlay: true,
+            ...pickerConfig,
+        };
         const image = useCamera
-            ? await ImagePicker.openCamera({
-                width: 800,
-                height: 800,
-                cropping: true,
-                compressImageQuality: 1,
-                cropperCircleOverlay: true,
-            })
-            : await ImagePicker.openPicker({
-                width: 800,
-                height: 800,
-                cropping: true,
-                compressImageQuality: 1,
-                cropperCircleOverlay: true,
-            });
+            ? await ImagePicker.openCamera(config)
+            : await ImagePicker.openPicker(config);
 
         return {
             uri: image.path,
             type: image.mime,
-            //  name: `photo_${Date.now()}.jpg`,
-            name: `photo_${Date.now()}.${image.mime.includes('png') ? 'png' : 'jpg'}`
+            name: `photo_${Date.now()}.${image.mime && image.mime.includes('png') ? 'png' : 'jpg'}`,
         };
     } catch (error) {
         if (error.code !== 'E_PICKER_CANCELLED') {
@@ -95,3 +90,13 @@ const pickImage = async (useCamera = false) => {
         return null;
     }
 };
+
+export const pickGalleryPhoto = (useCamera = false) =>
+    pickImage(useCamera, {
+        width: 1200,
+        height: 800,
+        cropping: true,
+        freeStyleCropEnabled: true,
+        compressImageQuality: 0.85,
+        cropperCircleOverlay: false,
+    });

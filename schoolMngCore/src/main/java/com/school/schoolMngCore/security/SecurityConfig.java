@@ -37,7 +37,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET,
                                 "/api/schools/*/notices/active",
                                 "/api/schools/*/notices/{noticeId:[0-9]+}",
-                                "/api/schools/*/faculty"
+                                "/api/schools/*/faculty",
+                                "/api/schools/*/gallery",
+                                "/api/schools/*/gallery/banners",
+                                "/api/schools/*/exams/schedule",
+                                "/api/schools/*/results/published"
+                        ).permitAll()
+                        .requestMatchers(HttpMethod.POST,
+                                "/api/schools/*/results/lookup"
                         ).permitAll()
                         .requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                         .anyRequest().authenticated()

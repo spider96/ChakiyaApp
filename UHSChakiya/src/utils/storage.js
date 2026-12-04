@@ -30,7 +30,7 @@ export const getUser = async () => {
 
 export const removeUser = async () => {
   try {
-    await AsyncStorage.removeItem('user');
+    await AsyncStorage.multiRemove(['user', 'last_viewed_portal_marksheet']);
   } catch (e) {
     console.error("Error removing storage:", e);
   }

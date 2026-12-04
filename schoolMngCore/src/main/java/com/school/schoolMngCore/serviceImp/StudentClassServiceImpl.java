@@ -22,6 +22,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -65,11 +66,19 @@ public class StudentClassServiceImpl implements StudentClassService {
     @Override
     @Transactional(readOnly = true)
     public StudentClassRespDto getCurrentEnrollment(Long studentId) {
+        return findCurrentEnrollment(studentId)
+                .orElseThrow(() -> new ResourceNotFoundException("No active class found for student ID: " + studentId));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Optional<StudentClassRespDto> findCurrentEnrollment(Long studentId) {
         logger.info("Fetching current active enrollment for studentId: {}", studentId);
 
-        return studentClassRepository.findByStudentIdAndActiveIsTrue(studentId)
-                .map(studentClassMapper::toResponse)
-                .orElseThrow(() -> new ResourceNotFoundException("No active class found for student ID: " + studentId));
+        return studentClassRepository.findAllByStudentIdAndActiveIsTrue(studentId)
+                .stream()
+                .findFirst()
+                .map(studentClassMapper::toResponse);
     }
 
 

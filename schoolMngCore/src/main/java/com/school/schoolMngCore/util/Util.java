@@ -10,6 +10,8 @@ import javax.crypto.spec.SecretKeySpec;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.Base64;
 import java.util.HashMap;
 import java.util.Map;
@@ -79,6 +81,22 @@ public class Util {
 
         String expected = hmacSha256(file + ":" + exp, secret);
         return expected.equals(sig);
+    }
+
+    public void deleteImage(String fileName) throws IOException {
+        if (fileName == null || fileName.isBlank()) {
+            return;
+        }
+        String sanitized = fileName.trim();
+        if (sanitized.contains("..") || sanitized.contains("/") || sanitized.contains("\\")) {
+            throw new IllegalArgumentException("Invalid file name");
+        }
+        Path baseDir = Paths.get(uploadDir).toAbsolutePath().normalize();
+        Path target = baseDir.resolve(sanitized).normalize();
+        if (!target.startsWith(baseDir)) {
+            throw new IllegalArgumentException("Invalid file path");
+        }
+        Files.deleteIfExists(target);
     }
 
     private String hmacSha256(String data, String key) {

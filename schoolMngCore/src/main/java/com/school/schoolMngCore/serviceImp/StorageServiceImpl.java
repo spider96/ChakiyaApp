@@ -42,4 +42,9 @@ public class StorageServiceImpl implements StorageService {
     public boolean isValid(String file, long exp, String sig) {
         return util.isValid(file, exp, sig);
     }
+
+    @Override
+    public void deleteImage(String fileName) throws IOException {
+        util.deleteImage(fileName);
+    }
 }

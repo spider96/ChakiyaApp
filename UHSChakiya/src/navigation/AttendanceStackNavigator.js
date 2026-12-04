@@ -5,11 +5,16 @@ import AttendanceDashboard from '../screens/AttendanceDashboard';
 import MarkAttendanceScreen from '../screens/MarkAttendanceScreen';
 import ViewAttendanceScreen from '../screens/ViewAttendanceScreen';
 import AttendanceStatsScreen from '../screens/AttendanceStatsScreen';
+import RequireAuth from '../components/RequireAuth';
 
 const Stack = createNativeStackNavigator();
 
 export default function AttendanceStackNavigator({ navigation }) {
   return (
+    <RequireAuth
+      allowedRoles={['ROLE_ADMIN', 'ROLE_TEACHER']}
+      title="Attendance Management"
+    >
     <Stack.Navigator
       initialRouteName="AttendanceDashboardScreen"
       screenOptions={{
@@ -39,5 +44,6 @@ export default function AttendanceStackNavigator({ navigation }) {
         options={{ title: 'Attendance Statistics' }}
       />
     </Stack.Navigator>
+    </RequireAuth>
   );
 }

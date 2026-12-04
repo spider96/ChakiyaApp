@@ -2,6 +2,7 @@ import React, { createContext, useState, useEffect, useCallback } from 'react';
 import { Alert } from 'react-native';
 import { getUser, saveUser, removeUser } from '../utils/storage';
 import { goHome } from '../navigation/navigationService';
+import { getEffectiveRole, isGuestUser } from '../constants/roles';
 
 export const AuthContext = createContext();
 
@@ -80,7 +81,9 @@ export const AuthProvider = ({ children }) => {
         login,
         logout,
         loading,
-        isLoggedIn: !!user,
+        isLoggedIn: !isGuestUser(user),
+        isGuest: isGuestUser(user),
+        role: getEffectiveRole(user),
       }}
     >
       {children}

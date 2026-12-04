@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useCallback, useContext } from 'react';
+import React, { useState, useEffect, useCallback, useContext, useRef } from 'react';
 import { ScrollView, View, Text, TouchableOpacity, Image } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { Megaphone, Info, BookOpen, Users, ImageIcon, ChevronRight } from 'lucide-react-native';
+import { Megaphone, Info, BookOpen, Users, ImageIcon, ChevronRight, Award } from 'lucide-react-native';
 import styles from '../style/HomeStyles';
 import { useExitOnBack } from '../hooks/useBackHandler';
 import { AuthContext } from '../auth/AuthContext';
@@ -12,6 +12,7 @@ import {
   getInitials,
   formatFacultySubtitle,
 } from '../services/facultyService';
+import { getSchoolBanners } from '../services/galleryService';
 
 
 
@@ -55,19 +56,26 @@ const FacultyCard = ({ teacher, imageFailed, onImageError, onPress }) => {
   );
 };
 
-const ImageSlideshow = () => {
+const DEFAULT_BANNER_IMAGE = require('../assets/banner.jpg');
+
+const ImageSlideshow = ({ banners = [] }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isLoading, setIsLoading] = useState(true);
   const [imageLoadError, setImageLoadError] = useState(false);
-  
-  // Array of banner images - add more images as needed
-  const bannerImages = [
-    require('../assets/banner.jpg'),
-    require('../assets/banner.jpg'), // Replace with other image files
-    require('../assets/banner.jpg'),
-  ];
+
+  const bannerImages =
+    Array.isArray(banners) && banners.length > 0
+      ? banners.slice(0, 3).map((item) => ({ uri: item.imageUrl }))
+      : [DEFAULT_BANNER_IMAGE];
 
   useEffect(() => {
+    setCurrentImageIndex(0);
+    setImageLoadError(false);
+    setIsLoading(true);
+  }, [bannerImages.length]);
+
+  useEffect(() => {
+    if (bannerImages.length <= 1) return undefined;
     const interval = setInterval(() => {
       setCurrentImageIndex((prevIndex) => (prevIndex + 1) % bannerImages.length);
     }, 4000); // Change image every 4 seconds
@@ -75,7 +83,10 @@ const ImageSlideshow = () => {
     return () => clearInterval(interval);
   }, [bannerImages.length]);
 
+  const safeIndex = currentImageIndex % bannerImages.length;
+
   const goToImage = (index) => {
+    setImageLoadError(false);
     setCurrentImageIndex(index);
   };
 
@@ -102,26 +113,28 @@ const ImageSlideshow = () => {
         </View>
       )}
       {!imageLoadError && (
-        <Image 
-          source={bannerImages[currentImageIndex]} 
+        <Image
+          source={bannerImages[safeIndex]}
           style={styles.heroImage}
           onLoad={handleImageLoad}
           onError={handleImageError}
         />
       )}
       {/* Dots Indicator */}
-      <View style={styles.dotsContainer}>
-        {bannerImages.map((_, index) => (
-          <TouchableOpacity
-            key={index}
-            style={[
-              styles.dot,
-              index === currentImageIndex ? styles.activeDot : styles.inactiveDot,
-            ]}
-            onPress={() => goToImage(index)}
-          />
-        ))}
-      </View>
+      {bannerImages.length > 1 && (
+        <View style={styles.dotsContainer}>
+          {bannerImages.map((_, index) => (
+            <TouchableOpacity
+              key={index}
+              style={[
+                styles.dot,
+                index === safeIndex ? styles.activeDot : styles.inactiveDot,
+              ]}
+              onPress={() => goToImage(index)}
+            />
+          ))}
+        </View>
+      )}
     </View>
   );
 };
@@ -138,15 +151,21 @@ const HomeContent = ({ navigation }) => {
   const [faculty, setFaculty] = useState([]);
   const [facultyLoading, setFacultyLoading] = useState(true);
   const [failedFacultyImages, setFailedFacultyImages] = useState({});
+  const [banners, setBanners] = useState([]);
+  const [aboutExpanded, setAboutExpanded] = useState(false);
+  const scrollViewRef = useRef(null);
+  const aboutYRef = useRef(0);
+  const coursesYRef = useRef(0);
 
   useFocusEffect(
     useCallback(() => {
       let isMounted = true;
 
       const fetchHomeData = async () => {
-        const [noticesResult, facultyResult] = await Promise.allSettled([
+        const [noticesResult, facultyResult, bannersResult] = await Promise.allSettled([
           getActiveNotices(schoolId),
           getPublicFaculty(schoolId),
+          getSchoolBanners(schoolId),
         ]);
 
         if (!isMounted) return;
@@ -166,6 +185,13 @@ const HomeContent = ({ navigation }) => {
           console.log('Failed to load home faculty:', facultyResult.reason?.message);
         }
         setFacultyLoading(false);
+
+        if (bannersResult.status === 'fulfilled') {
+          const bannerList = bannersResult.value;
+          setBanners(Array.isArray(bannerList) ? bannerList : []);
+        } else {
+          console.log('Failed to load home banners:', bannersResult.reason?.message);
+        }
       };
 
       fetchHomeData();
@@ -187,16 +213,34 @@ const HomeContent = ({ navigation }) => {
     );
   };
 
+  const openGallery = () => {
+    navigation && navigation.navigate('GALLERY');
+  };
+
+  const openResultsPortal = () => {
+    navigation && navigation.navigate('RESULTS_PORTAL');
+  };
+
+  const scrollToSection = (yRef) => {
+    if (scrollViewRef.current && typeof yRef.current === 'number') {
+      scrollViewRef.current.scrollTo({ y: yRef.current, animated: true });
+    }
+  };
+
   const handleFacultyImageError = (userId) => {
     setFailedFacultyImages((prev) => ({ ...prev, [userId]: true }));
   };
 
   return (
-      <ScrollView showsVerticalScrollIndicator={false} style={styles.scrollContainer}>
+      <ScrollView
+        ref={scrollViewRef}
+        showsVerticalScrollIndicator={false}
+        style={styles.scrollContainer}
+      >
         
         {/* 1. Hero Banner Slideshow */}
         <View style={styles.heroContainer}>
-          <ImageSlideshow />
+          <ImageSlideshow banners={banners} />
         </View>
 
         {/* 2. Notice Board */}
@@ -234,31 +278,79 @@ const HomeContent = ({ navigation }) => {
 
         {/* 3. Quick Links Grid */}
         <View style={styles.gridContainer}>
-          <GridItem icon={<Info color="#0056b3" size={30} />} label="About Us" />
-          <GridItem icon={<BookOpen color="#0056b3" size={30} />} label="Courses" />
+          <GridItem
+            icon={<Info color="#0056b3" size={30} />}
+            label="About Us"
+            onPress={() => scrollToSection(aboutYRef)}
+          />
+          <GridItem
+            icon={<BookOpen color="#0056b3" size={30} />}
+            label="Courses"
+            onPress={() => scrollToSection(coursesYRef)}
+          />
           <GridItem
             icon={<Users color="#0056b3" size={30} />}
             label="Faculty"
             onPress={() => openFacultyDirectory()}
           />
-          <GridItem icon={<ImageIcon color="#0056b3" size={30} />} label="Gallery" />
+          <GridItem
+            icon={<ImageIcon color="#0056b3" size={30} />}
+            label="Gallery"
+            onPress={openGallery}
+          />
         </View>
 
+        {/* 3.1 Results Portal Banner */}
+        <TouchableOpacity
+          style={styles.resultsPortalBanner}
+          onPress={openResultsPortal}
+          activeOpacity={0.85}
+        >
+          <View style={styles.resultsPortalLeft}>
+            <Award color="#FDE68A" size={28} />
+            <View style={styles.resultsPortalTextWrap}>
+              <Text style={styles.resultsPortalTitle}>Exam Results Portal</Text>
+              <Text style={styles.resultsPortalSub}>
+                Check published marksheet with Admission No & DOB
+              </Text>
+            </View>
+          </View>
+          <ChevronRight color="#fff" size={20} />
+        </TouchableOpacity>
+
         {/* 4. About Us Section */}
-        <View style={styles.sectionCard}>
+        <View
+          style={styles.sectionCard}
+          onLayout={(e) => {
+            aboutYRef.current = e.nativeEvent.layout.y;
+          }}
+        >
           <Text style={styles.sectionTitleMain}>About Us</Text>
           <View style={styles.titleUnderline} />
           <Text style={styles.sectionPara}>
             UCHCH MADHYAMIK VIDYALAYA CHAKIYA is a reputed government institution committed to excellence.
+            {aboutExpanded
+              ? ' Affiliated to BSEB, the school offers Class 09-10 (Matric) and Class 11-12 (Science & Arts) education with dedicated BPSC-appointed faculty, regular assessments, and transparent portal results.'
+              : ''}
           </Text>
-          <TouchableOpacity style={styles.readMore}>
-            <Text style={styles.readMoreText}>Read More</Text>
+          <TouchableOpacity
+            style={styles.readMore}
+            onPress={() => setAboutExpanded((prev) => !prev)}
+          >
+            <Text style={styles.readMoreText}>
+              {aboutExpanded ? 'Read Less' : 'Read More'}
+            </Text>
             <ChevronRight color="#0056b3" size={14} />
           </TouchableOpacity>
         </View>
 
         {/* 4.1 Courses Offered Section */}
-        <View style={styles.sectionCard}>
+        <View
+          style={styles.sectionCard}
+          onLayout={(e) => {
+            coursesYRef.current = e.nativeEvent.layout.y;
+          }}
+        >
           <Text style={styles.sectionTitleMain}>Courses Offered</Text>
           <View style={styles.titleUnderline} />
           <View style={styles.coursesList}>

@@ -7,6 +7,9 @@ import {
   FileText,
   ClipboardList,
   ShieldAlert,
+  Image as ImageIcon,
+  Award,
+  BookOpen,
 } from 'lucide-react-native';
 import SubHeader from '../components/SubHeader';
 import ActionCard from '../components/ActionCard';
@@ -71,6 +74,24 @@ export default function AdminDashboard({ navigation }) {
           icon={ClipboardList}
           color="#F59E0B"
           onPress={() => navigation.getParent()?.navigate('ATTENDANCE')}
+        />
+        <ActionCard
+          title="Gallery & Banners"
+          icon={ImageIcon}
+          color="#EC4899"
+          onPress={() => navigation.navigate('AdminGallery')}
+        />
+        <ActionCard
+          title="Exam Management"
+          icon={Award}
+          color="#0D9488"
+          onPress={() => navigation.navigate('AdminExams')}
+        />
+        <ActionCard
+          title="Master Subjects"
+          icon={BookOpen}
+          color="#7C3AED"
+          onPress={() => navigation.navigate('ManageSubjects')}
         />
       </View>
     </ScrollView>

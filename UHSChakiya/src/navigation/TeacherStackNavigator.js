@@ -5,11 +5,16 @@ import TeacherDashboard from '../screens/TeacherDashboard';
 import TeacherListScreen from '../screens/TeacherListScreen';
 import AddTeacherScreen from '../screens/AddTeacherScreen';
 import UpdateTeacherScreen from '../screens/UpdateTeacherScreen';
+import RequireAuth from '../components/RequireAuth';
 
 const Stack = createNativeStackNavigator();
 
 export default function TeacherStackNavigator() {
   return (
+    <RequireAuth
+      allowedRoles={['ROLE_ADMIN', 'ROLE_TEACHER']}
+      title="Teacher Management"
+    >
     <Stack.Navigator
       initialRouteName="TeacherDashboardScreen"
       screenOptions={{
@@ -39,5 +44,6 @@ export default function TeacherStackNavigator() {
         options={{ title: 'Update Teacher' }}
       />
     </Stack.Navigator>
+    </RequireAuth>
   );
 }

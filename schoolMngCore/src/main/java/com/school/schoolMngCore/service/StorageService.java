@@ -11,4 +11,6 @@ public interface StorageService {
     public Map<String, String> generateSignedParams(String fileName);
 
     public boolean isValid(String file, long exp, String sig);
+
+    void deleteImage(String fileName) throws IOException;
 }

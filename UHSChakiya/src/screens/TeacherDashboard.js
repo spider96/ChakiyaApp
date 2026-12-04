@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, ScrollView } from 'react-native';
-import { Plus, Users, UserCheck, ClipboardList } from 'lucide-react-native';
+import { Plus, Users, UserCheck, ClipboardList, Edit3, BarChart3 } from 'lucide-react-native';
 import SubHeader from '../components/SubHeader';
 import ActionCard from '../components/ActionCard';
 import styles from '../style/TeacherDashboardStyles';
@@ -34,6 +34,26 @@ export default function TeacherDashboard({ navigation }) {
           icon={ClipboardList}
           color="#F59E0B"
           onPress={() => navigation.getParent()?.navigate('ATTENDANCE')}
+        />
+        <ActionCard
+          title="Upload Exam Marks"
+          icon={Edit3}
+          color="#0D9488"
+          onPress={() =>
+            navigation.getParent()?.navigate('ACADEMIC_REPORT', {
+              screen: 'TEACHER_MARKS_ENTRY',
+            })
+          }
+        />
+        <ActionCard
+          title="Class Results"
+          icon={BarChart3}
+          color="#7C3AED"
+          onPress={() =>
+            navigation.getParent()?.navigate('ACADEMIC_REPORT', {
+              screen: 'CLASS_RESULTS',
+            })
+          }
         />
       </View>
     </ScrollView>
