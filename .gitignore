@@ -1,0 +1,49 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Java / Spring Boot (schoolMngCore)
+schoolMngCore/target/
+schoolMngCore/build/
+schoolMngCore/uploads/
+*.log
+
+# React Native / Node (UHSChakiya)
+node_modules/
+UHSChakiya/node_modules/
+UHSChakiya/coverage/
+UHSChakiya/.metro-health-check*
+UHSChakiya/*.jsbundle
+npm-debug.log*
+yarn-error.log*
+
+# Android / Gradle
+UHSChakiya/android/build/
+UHSChakiya/android/app/build/
+UHSChakiya/android/.gradle/
+UHSChakiya/android/.cxx/
+UHSChakiya/android/.kotlin/
+UHSChakiya/android/local.properties
+UHSChakiya/android/android/
+*.hprof
+
+# iOS / Xcode
+UHSChakiya/ios/build/
+UHSChakiya/ios/Pods/
+UHSChakiya/ios/DerivedData/
+*.pbxuser
+*.mode1v3
+*.mode2v3
+*.perspectivev3
+xcuserdata/
+*.xccheckout
+*.moved-aside
+*.hmap
+*.ipa
+*.xcuserstate
+**/.xcode.env.local
